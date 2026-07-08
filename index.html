@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Employee Purchase Portal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Arial,sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#0B2D5C,#14448A);
+
+min-height:100vh;
+
+padding:20px;
+
+}
+
+.container{
+
+max-width:500px;
+
+margin:auto;
+
+}
+
+/* Header */
+
+.header{
+
+color:white;
+
+text-align:center;
+
+margin-bottom:25px;
+
+}
+
+.header h1{
+
+font-size:28px;
+
+font-weight:bold;
+
+}
+
+.header h2{
+
+margin-top:6px;
+
+font-size:22px;
+
+}
+
+.header p{
+
+margin-top:10px;
+
+font-size:15px;
+
+opacity:.9;
+
+}
+
+/* Search Card */
+
+.searchCard{
+
+background:white;
+
+padding:22px;
+
+border-radius:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+margin-bottom:20px;
+
+}
+
+label{
+
+display:block;
+
+font-weight:bold;
+
+margin-bottom:8px;
+
+}
+
+input{
+
+width:100%;
+
+padding:16px;
+
+border-radius:12px;
+
+border:2px solid #ddd;
+
+font-size:18px;
+
+outline:none;
+
+}
+
+input:focus{
+
+border-color:#0B57D0;
+
+}
+
+button{
+
+width:100%;
+
+padding:16px;
+
+margin-top:18px;
+
+background:#0B57D0;
+
+color:white;
+
+font-size:18px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-2px);
+
+}
+
+/* Result */
+
+#result{
+
+display:none;
+
+}
+
+/* Employee Card */
+
+.employeeCard{
+
+background:white;
+
+border-radius:18px;
+
+padding:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.20);
+
+margin-bottom:18px;
+
+text-align:center;
+
+}
+
+.avatar{
+
+font-size:60px;
+
+}
+
+.name{
+
+font-size:24px;
+
+font-weight:bold;
+
+color:#0B2D5C;
+
+margin-top:10px;
+
+}
+
+.designation{
+
+margin-top:5px;
+
+font-size:15px;
+
+color:#555;
+
+}
+
+.pno{
+
+margin-top:10px;
+
+font-weight:bold;
+
+}
+
+/* Info Cards */
+
+.infoCard{
+
+background:white;
+
+border-radius:18px;
+
+padding:20px;
+
+margin-bottom:15px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+}
+
+.title{
+
+font-size:18px;
+
+font-weight:bold;
+
+margin-bottom:15px;
+
+}
+
+.amount{
+
+font-size:30px;
+
+font-weight:bold;
+
+margin-bottom:15px;
+
+}
+
+.progress{
+
+width:100%;
+
+height:12px;
+
+background:#ddd;
+
+border-radius:20px;
+
+overflow:hidden;
+
+}
+
+.bar{
+
+height:100%;
+
+width:0%;
+
+background:#2E7D32;
+
+}
+
+.row{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:10px;
+
+font-size:16px;
+
+}
+
+/* Summary */
+
+.summary{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:15px;
+
+margin-bottom:15px;
+
+}
+
+.smallCard{
+
+background:white;
+
+border-radius:18px;
+
+padding:20px;
+
+text-align:center;
+
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+.smallCard h3{
+
+font-size:16px;
+
+color:#666;
+
+}
+
+.smallCard h1{
+
+margin-top:10px;
+
+color:#0B2D5C;
+
+}
+
+/* History */
+
+.history{
+
+background:white;
+
+border-radius:18px;
+
+padding:20px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+margin-bottom:25px;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+}
+
+th{
+
+background:#0B57D0;
+
+color:white;
+
+padding:12px;
+
+}
+
+td{
+
+padding:12px;
+
+text-align:center;
+
+border-bottom:1px solid #ddd;
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+.summary{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+.card{
+
+background:#fff;
+
+margin-top:15px;
+
+padding:18px;
+
+border-radius:18px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.12);
+
+}
+
+.cardTitle{
+
+font-size:15px;
+
+color:#666;
+
+margin-bottom:8px;
+
+}
+
+.cardValue{
+
+font-size:22px;
+
+font-weight:bold;
+
+color:#0B57D0;
+
+}
+
+.cardSub{
+
+color:#666;
+
+margin-top:4px;
+
+}
+
+.totalCard{
+
+background:linear-gradient(135deg,#0B57D0,#174EA6);
+
+color:white;
+
+text-align:center;
+
+}
+
+.bigAmount{
+
+font-size:34px;
+
+font-weight:bold;
+
+margin-top:8px;
+
+}
+
+.progress{
+
+height:18px;
+
+background:#ddd;
+
+border-radius:30px;
+
+margin-top:12px;
+
+overflow:hidden;
+
+}
+
+.progressFill{
+
+height:100%;
+
+width:0%;
+
+background:#2E7D32;
+
+transition:.6s;
+
+}
+
+.blue{
+
+background:#1565C0;
+
+}
+
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+ 
+
+<h1>👮 BARABANKI POLICE CANTEEN</h1>
+
+<p>Employee Purchase Portal</p>
+
+</div>
+
+<div class="searchCard">
+
+<label>Enter PNO</label>
+
+<input
+id="pno"
+placeholder="Enter PNO">
+
+<button id="checkBtn" onclick="checkPurchase()">
+🔍 CHECK DETAILS
+</button>
+
+<div id="resultArea" style="display:none;margin-top:25px;">
+
+    <div class="card">
+        <div class="cardTitle">👮 Employee</div>
+        <div id="empName" class="cardValue"></div>
+        <div id="empPNO" class="cardSub"></div>
+    </div>
+
+    <div class="card">
+        <div class="cardTitle">📅 Month</div>
+        <div id="monthName" class="cardValue"></div>
+    </div>
+
+    <div class="card totalCard">
+        <div>Total Purchase</div>
+        <div id="totalPurchase" class="bigAmount">₹0</div>
+    </div>
+
+    <div class="card">
+
+        <div class="cardTitle">
+            🛒 Grocery
+        </div>
+
+        <div id="groceryText"></div>
+
+        <div class="progress">
+            <div id="groceryBar" class="progressFill"></div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="cardTitle">
+            🖥 Non Grocery
+        </div>
+
+        <div id="nonText"></div>
+
+        <div class="progress">
+            <div id="nonBar" class="progressFill blue"></div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="cardTitle">
+            🧾 Bills
+        </div>
+
+        <div id="billCount" class="bigAmount"></div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<script>
+
+
+
+function checkPurchase(){
+
+    var pno=document.getElementById("pno").value.trim();
+
+    if(!pno){
+
+        alert("Enter PNO");
+
+        return;
+
+    }
+
+    var btn=document.getElementById("checkBtn");
+
+    btn.disabled=true;
+
+    btn.innerHTML="Loading...";
+
+    const API_URL =
+"https://script.google.com/macros/s/AKfycbw0x3a5j8WO7hHb2tzAmldoVAFFVdw-nUUlw50qbck87OMp4kLF94X3eSGxilTGFxNZ/exec";
+
+fetch(API_URL +
+      "?action=employee&pno=" +
+      encodeURIComponent(pno))
+.then(response => response.json())
+.then(showResult)
+.catch(function(err){
+
+    alert("Unable to connect.");
+
+    console.log(err);
+
+    btn.disabled=false;
+
+    btn.innerHTML="🔍 CHECK DETAILS";
+
+});
+
+}
+
+function showResult(emp){
+
+
+//console.log(emp);
+    //alert(JSON.stringify(emp));
+
+
+    var btn = document.getElementById("checkBtn");
+
+    btn.disabled = false;
+    btn.innerHTML = "🔍 CHECK DETAILS";
+
+    if(!emp.found){
+        alert("PNO Not Found");
+        return;
+    }
+
+    document.getElementById("resultArea").style.display="block";
+
+    document.getElementById("empName").innerHTML = emp.name;
+
+    document.getElementById("empPNO").innerHTML =
+        "PNO : " + emp.pno;
+
+    document.getElementById("monthName").innerHTML =
+        emp.month;
+
+    document.getElementById("totalPurchase").innerHTML =
+        "₹" + Number(emp.totalSpent).toLocaleString("en-IN");
+
+    document.getElementById("billCount").innerHTML =
+        emp.totalBills;
+
+    document.getElementById("groceryText").innerHTML =
+        "Spent ₹" +
+        Number(emp.grocerySpent).toLocaleString("en-IN") +
+        "<br>Remaining ₹" +
+        Number(emp.groceryBalance).toLocaleString("en-IN");
+
+    document.getElementById("nonText").innerHTML =
+        "Spent ₹" +
+        Number(emp.nonSpent).toLocaleString("en-IN") +
+        "<br>Remaining ₹" +
+        Number(emp.nonBalance).toLocaleString("en-IN");
+
+    var gp = (emp.grocerySpent / emp.groceryLimit) * 100;
+    if(gp > 100) gp = 100;
+
+    document.getElementById("groceryBar").style.width = gp + "%";
+
+    var np = (emp.nonSpent / emp.nonLimit) * 100;
+    if(np > 100) np = 100;
+
+    document.getElementById("nonBar").style.width = np + "%";
+}
+
+document.getElementById("pno")
+.addEventListener("keypress", function(e){
+
+    if(e.key === "Enter"){
+        checkPurchase();
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
