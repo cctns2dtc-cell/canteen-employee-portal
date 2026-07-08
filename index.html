@@ -600,7 +600,7 @@ function checkPurchase(){
     btn.innerHTML="Loading...";
 
     const API_URL =
-"https://script.google.com/macros/s/AKfycbw0x3a5j8WO7hHb2tzAmldoVAFFVdw-nUUlw50qbck87OMp4kLF94X3eSGxilTGFxNZ/exec";
+"https://script.google.com/macros/s/AKfycbyiFTirY6b3EulaC4bs3OcOw4PJISAqVkaXuKnoV3XzFDBYlxT0J0JIBJYzwSir0lWgjg/exec";
 
 fetch(API_URL +
       "?action=employee&pno=" +
@@ -609,7 +609,7 @@ fetch(API_URL +
 .then(showResult)
 .catch(function(err){
 
-    alert("Unable to connect.");
+    alert("No Purchasing");
 
     console.log(err);
 
