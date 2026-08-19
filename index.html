@@ -1,697 +1,660 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="hi">
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
-<title>Employee Purchase Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>कैन्टीन पोर्टल</title>
 
 <style>
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',Arial,sans-serif;
+:root{
+  --navy:#0b2f5c;
+  --navy-2:#123a72;
+  --ink:#1c2536;
+  --ink-soft:#5b6577;
+  --gold:#b8860b;
+  --gold-soft:#f4e9c9;
+  --green:#1f7a4d;
+  --green-bg:#e8f5ee;
+  --amber:#b45309;
+  --amber-bg:#fdf1e2;
+  --red:#b91c1c;
+  --red-bg:#fdeaea;
+  --bg:#f3f5fa;
+  --card:#ffffff;
+  --line:#e3e7ef;
+
+  --radius:16px;
+  --radius-sm:10px;
+
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+
+*{ box-sizing:border-box; }
+
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Segoe UI','Noto Sans Devanagari',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
 
 body{
-
-background:linear-gradient(135deg,#0B2D5C,#14448A);
-
-min-height:100vh;
-
-padding:20px;
-
+  min-height:100dvh;
+  padding-bottom:calc(28px + var(--safe-bottom));
 }
 
-.container{
-
-max-width:500px;
-
-margin:auto;
-
+.figure{
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum";
 }
 
-/* Header */
+/* ============ TRICOLOR HAIRLINE ============ */
+.hairline{
+  height:4px;
+  width:100%;
+  background:linear-gradient(90deg,#FF9933 0 33.3%, #ffffff 33.3% 66.6%, #128807 66.6% 100%);
+}
 
+/* ============ HEADER ============ */
 .header{
+  padding-top:calc(20px + var(--safe-top));
+  padding-bottom:22px;
+  background:linear-gradient(160deg, var(--navy), var(--navy-2));
+  color:#fff;
+  text-align:center;
+  border-bottom-left-radius:22px;
+  border-bottom-right-radius:22px;
+  box-shadow:0 8px 24px rgba(11,47,92,.25);
+}
 
-color:white;
-
-text-align:center;
-
-margin-bottom:25px;
-
+.header .badge{
+  font-size:34px;
+  line-height:1;
+  margin-bottom:6px;
 }
 
 .header h1{
-
-font-size:28px;
-
-font-weight:bold;
-
-}
-
-.header h2{
-
-margin-top:6px;
-
-font-size:22px;
-
+  margin:0;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:.3px;
 }
 
 .header p{
-
-margin-top:10px;
-
-font-size:15px;
-
-opacity:.9;
-
+  margin:4px 0 0;
+  font-size:12.5px;
+  opacity:.82;
+  letter-spacing:.5px;
 }
 
-/* Search Card */
-
-.searchCard{
-
-background:white;
-
-padding:22px;
-
-border-radius:20px;
-
-box-shadow:0 10px 25px rgba(0,0,0,.25);
-
-margin-bottom:20px;
-
+/* ============ SHELL ============ */
+.shell{
+  max-width:480px;
+  margin:0 auto;
+  padding:0 16px;
 }
 
-label{
-
-display:block;
-
-font-weight:bold;
-
-margin-bottom:8px;
-
+/* ============ SEARCH ============ */
+.search{
+  margin-top:-20px;
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:0 10px 26px rgba(20,35,70,.10);
+  display:flex;
+  gap:10px;
+  align-items:center;
 }
 
-input{
-
-width:100%;
-
-padding:16px;
-
-border-radius:12px;
-
-border:2px solid #ddd;
-
-font-size:18px;
-
-outline:none;
-
+.search input{
+  flex:1;
+  min-width:0;
+  border:2px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:13px 14px;
+  font-size:17px;
+  font-family:inherit;
+  color:var(--ink);
+  transition:border-color .15s, box-shadow .15s;
 }
 
-input:focus{
-
-border-color:#0B57D0;
-
+.search input:focus{
+  outline:none;
+  border-color:var(--navy-2);
+  box-shadow:0 0 0 3px rgba(18,58,114,.15);
 }
 
-button{
-
-width:100%;
-
-padding:16px;
-
-margin-top:18px;
-
-background:#0B57D0;
-
-color:white;
-
-font-size:18px;
-
-border:none;
-
-border-radius:12px;
-
-cursor:pointer;
-
-font-weight:bold;
-
-transition:.3s;
-
+.search button{
+  flex-shrink:0;
+  border:none;
+  background:var(--navy);
+  color:#fff;
+  width:52px;
+  height:52px;
+  border-radius:var(--radius-sm);
+  font-size:20px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .12s, background .15s;
 }
 
-button:hover{
+.search button:active{ transform:scale(.94); }
 
-transform:translateY(-2px);
-
+.search button:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:2px;
 }
 
-/* Result */
-
-#result{
-
-display:none;
-
+.hint{
+  text-align:center;
+  font-size:12.5px;
+  color:var(--ink-soft);
+  margin:10px 4px 0;
 }
 
-/* Employee Card */
-
-.employeeCard{
-
-background:white;
-
-border-radius:18px;
-
-padding:20px;
-
-box-shadow:0 10px 25px rgba(0,0,0,.20);
-
-margin-bottom:18px;
-
-text-align:center;
-
+/* ============ STATE MESSAGES ============ */
+.state{
+  margin-top:22px;
+  text-align:center;
+  padding:30px 16px;
+  color:var(--ink-soft);
 }
 
-.avatar{
+.state .icon{ font-size:36px; margin-bottom:8px; }
 
-font-size:60px;
+.state.error{ color:var(--red); }
 
+.spinner{
+  width:26px;
+  height:26px;
+  border:3px solid rgba(11,47,92,.15);
+  border-top:3px solid var(--navy);
+  border-radius:50%;
+  margin:0 auto 10px;
+  animation:spin .8s linear infinite;
 }
 
-.name{
+@keyframes spin{ to{ transform:rotate(360deg); } }
 
-font-size:24px;
+/* ============ RESULT ============ */
+#result{ display:none; }
 
-font-weight:bold;
-
-color:#0B2D5C;
-
-margin-top:10px;
-
+.reveal{
+  animation:reveal .35s ease both;
 }
 
-.designation{
-
-margin-top:5px;
-
-font-size:15px;
-
-color:#555;
-
+@keyframes reveal{
+  from{ opacity:0; transform:translateY(8px); }
+  to{ opacity:1; transform:translateY(0); }
 }
 
-.pno{
-
-margin-top:10px;
-
-font-weight:bold;
-
+/* ---- ID card ---- */
+.idcard{
+  margin-top:18px;
+  background:var(--navy);
+  background:linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+  color:#fff;
+  border-radius:var(--radius);
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 10px 24px rgba(11,47,92,.22);
+  position:relative;
+  overflow:hidden;
 }
 
-/* Info Cards */
-
-.infoCard{
-
-background:white;
-
-border-radius:18px;
-
-padding:20px;
-
-margin-bottom:15px;
-
-box-shadow:0 10px 20px rgba(0,0,0,.15);
-
+.idcard::after{
+  content:"";
+  position:absolute;
+  right:-30px; top:-30px;
+  width:120px; height:120px;
+  border-radius:50%;
+  background:rgba(255,255,255,.05);
 }
 
-.title{
-
-font-size:18px;
-
-font-weight:bold;
-
-margin-bottom:15px;
-
+.idcard .avatar{
+  width:52px; height:52px;
+  border-radius:50%;
+  background:rgba(255,255,255,.14);
+  display:flex; align-items:center; justify-content:center;
+  font-size:26px;
+  flex-shrink:0;
 }
 
-.amount{
+.idcard .who{ min-width:0; }
 
-font-size:30px;
-
-font-weight:bold;
-
-margin-bottom:15px;
-
+.idcard .name{
+  font-weight:700;
+  font-size:16.5px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
-.progress{
+.idcard .meta{
+  font-size:12.5px;
+  opacity:.82;
+  margin-top:3px;
+}
 
-width:100%;
+.idcard .meta b{ font-weight:700; }
 
-height:12px;
+/* ---- limit cards ---- */
+.limits{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:14px;
+}
 
-background:#ddd;
+@media (max-width:360px){
+  .limits{ grid-template-columns:1fr; }
+}
 
-border-radius:20px;
+.limit-card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:0 6px 16px rgba(20,35,70,.06);
+  border:1px solid var(--line);
+}
 
-overflow:hidden;
+.limit-card .cat{
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink-soft);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:8px;
+}
 
+.limit-card .amt{
+  font-size:20px;
+  font-weight:700;
+  color:var(--ink);
+}
+
+.limit-card .of{
+  font-size:12.5px;
+  color:var(--ink-soft);
+  font-weight:400;
 }
 
 .bar{
-
-height:100%;
-
-width:0%;
-
-background:#2E7D32;
-
+  margin-top:9px;
+  height:8px;
+  border-radius:6px;
+  background:var(--line);
+  overflow:hidden;
 }
 
-.row{
-
-display:flex;
-
-justify-content:space-between;
-
-margin-top:10px;
-
-font-size:16px;
-
+.bar-fill{
+  height:100%;
+  border-radius:6px;
+  transition:width .5s ease;
 }
 
-/* Summary */
-
-.summary{
-
-display:grid;
-
-grid-template-columns:1fr 1fr;
-
-gap:15px;
-
-margin-bottom:15px;
-
+.remaining{
+  margin-top:8px;
+  font-size:12.5px;
+  font-weight:700;
+  padding:4px 8px;
+  border-radius:20px;
+  display:inline-block;
 }
 
-.smallCard{
+.remaining.ok{ background:var(--green-bg); color:var(--green); }
+.remaining.warn{ background:var(--amber-bg); color:var(--amber); }
+.remaining.over{ background:var(--red-bg); color:var(--red); }
 
-background:white;
-
-border-radius:18px;
-
-padding:20px;
-
-text-align:center;
-
-box-shadow:0 8px 20px rgba(0,0,0,.15);
-
+/* ---- tear divider (signature element) ---- */
+.tear{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:24px 0 14px;
+  color:var(--ink-soft);
 }
 
-.smallCard h3{
-
-font-size:16px;
-
-color:#666;
-
+.tear .line{
+  flex:1;
+  border-top:2px dashed var(--line);
 }
 
-.smallCard h1{
-
-margin-top:10px;
-
-color:#0B2D5C;
-
+.tear span{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.6px;
+  text-transform:uppercase;
 }
 
-/* History */
-
-.history{
-
-background:white;
-
-border-radius:18px;
-
-padding:20px;
-
-box-shadow:0 8px 20px rgba(0,0,0,.15);
-
-margin-bottom:25px;
-
+/* ---- history ---- */
+.history-item{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--gold);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  margin-bottom:10px;
 }
 
-table{
-
-width:100%;
-
-border-collapse:collapse;
-
+.history-item .top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
 }
 
-th{
-
-background:#0B57D0;
-
-color:white;
-
-padding:12px;
-
+.history-item .month{
+  font-weight:700;
+  font-size:14.5px;
 }
 
-td{
-
-padding:12px;
-
-text-align:center;
-
-border-bottom:1px solid #ddd;
-
+.history-item .total{
+  font-weight:700;
+  font-size:15px;
+  color:var(--navy);
 }
 
-/* Mobile */
-
-@media(max-width:600px){
-
-.summary{
-
-grid-template-columns:1fr;
-
+.history-item .breakdown{
+  margin-top:6px;
+  font-size:12.5px;
+  color:var(--ink-soft);
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
 }
 
+.history-item .breakdown b{
+  color:var(--ink);
+  font-weight:700;
 }
 
-.card{
-
-background:#fff;
-
-margin-top:15px;
-
-padding:18px;
-
-border-radius:18px;
-
-box-shadow:0 5px 20px rgba(0,0,0,.12);
-
+.empty-history{
+  text-align:center;
+  padding:20px;
+  color:var(--ink-soft);
+  font-size:13.5px;
 }
 
-.cardTitle{
-
-font-size:15px;
-
-color:#666;
-
-margin-bottom:8px;
-
+/* ============ FOOTER ============ */
+.footer{
+  text-align:center;
+  font-size:11.5px;
+  color:var(--ink-soft);
+  margin-top:26px;
+  opacity:.75;
 }
 
-.cardValue{
-
-font-size:22px;
-
-font-weight:bold;
-
-color:#0B57D0;
-
+@media (prefers-reduced-motion:reduce){
+  *{ animation-duration:.001s !important; transition-duration:.001s !important; }
 }
-
-.cardSub{
-
-color:#666;
-
-margin-top:4px;
-
-}
-
-.totalCard{
-
-background:linear-gradient(135deg,#0B57D0,#174EA6);
-
-color:white;
-
-text-align:center;
-
-}
-
-.bigAmount{
-
-font-size:34px;
-
-font-weight:bold;
-
-margin-top:8px;
-
-}
-
-.progress{
-
-height:18px;
-
-background:#ddd;
-
-border-radius:30px;
-
-margin-top:12px;
-
-overflow:hidden;
-
-}
-
-.progressFill{
-
-height:100%;
-
-width:0%;
-
-background:#2E7D32;
-
-transition:.6s;
-
-}
-
-.blue{
-
-background:#1565C0;
-
-}
-
-
-
 
 </style>
-
 </head>
 
 <body>
 
-<div class="container">
+<div class="hairline"></div>
 
 <div class="header">
-
- 
-
-<h1>👮 BARABANKI POLICE CANTEEN</h1>
-
-<p>Employee Purchase Portal</p>
-
+  <div class="badge">🛡️</div>
+  <h1>बाराबंकी पुलिस कैन्टीन</h1>
+  <p>कर्मचारी खरीद पोर्टल</p>
 </div>
 
-<div class="searchCard">
+<div class="shell">
 
-<label>Enter PNO</label>
+  <div class="search">
+    <input
+      type="text"
+      id="pnoInput"
+      inputmode="numeric"
+      autocomplete="off"
+      placeholder="अपना PNO दर्ज करें"
+      aria-label="PNO">
+    <button type="button" id="searchBtn" aria-label="खोजें">🔍</button>
+  </div>
 
-<input
-id="pno"
-type="tel"
-inputmode="numeric"
-pattern="[0-9]*"
-placeholder="Enter PNO"
-autocomplete="off">
+  <div class="hint">PNO दर्ज कर अपनी माहवार खरीद और शेष सीमा देखें</div>
 
-<button id="checkBtn" onclick="checkPurchase()">
-🔍 CHECK DETAILS
-</button>
+  <div id="loadingState" class="state" style="display:none;">
+    <div class="spinner"></div>
+    <div>खोजा जा रहा है...</div>
+  </div>
 
-<div id="resultArea" style="display:none;margin-top:25px;">
+  <div id="errorState" class="state error" style="display:none;">
+    <div class="icon">❌</div>
+    <div id="errorText">PNO नहीं मिला</div>
+  </div>
 
-    <div class="card">
-        <div class="cardTitle">👮 Employee</div>
-        <div id="empName" class="cardValue"></div>
-        <div id="empPNO" class="cardSub"></div>
+  <div id="result">
+
+    <div class="idcard reveal">
+      <div class="avatar">👮</div>
+      <div class="who">
+        <div class="name" id="empName">—</div>
+        <div class="meta">PNO <b id="empPno">—</b> &nbsp;·&nbsp; <span id="empMonth">—</span></div>
+      </div>
     </div>
 
-    <div class="card">
-        <div class="cardTitle">📊 Month</div>
-        <div id="monthName" class="cardValue"></div>
-    </div>
+    <div class="limits reveal">
 
-    <div class="card totalCard">
-        <div>Total Purchase</div>
-        <div id="totalPurchase" class="bigAmount">₹0</div>
-    </div>
+      <div class="limit-card">
+        <div class="cat">🛒 Grocery</div>
+        <div class="amt figure"><span id="groSpent">0</span><span class="of"> / ₹<span id="groLimit">0</span></span></div>
+        <div class="bar"><div class="bar-fill" id="groBar" style="width:0%;background:var(--green);"></div></div>
+        <div class="remaining ok figure" id="groRemaining">शेष ₹0</div>
+      </div>
 
-    <div class="card">
-
-        <div class="cardTitle">
-            🛒 Grocery
-        </div>
-
-        <div id="groceryText"></div>
-
-        <div class="progress">
-            <div id="groceryBar" class="progressFill"></div>
-        </div>
-
-    </div>
-
-    <div class="card">
-
-        <div class="cardTitle">
-            🖥 Non Grocery
-        </div>
-
-        <div id="nonText"></div>
-
-        <div class="progress">
-            <div id="nonBar" class="progressFill blue"></div>
-        </div>
+      <div class="limit-card">
+        <div class="cat">💻 Non-Grocery</div>
+        <div class="amt figure"><span id="nonSpent">0</span><span class="of"> / ₹<span id="nonLimit">0</span></span></div>
+        <div class="bar"><div class="bar-fill" id="nonBar" style="width:0%;background:var(--green);"></div></div>
+        <div class="remaining ok figure" id="nonRemaining">शेष ₹0</div>
+      </div>
 
     </div>
 
-    <div class="card">
-
-        <div class="cardTitle">
-            🧾 Bills
-        </div>
-
-        <div id="billCount" class="bigAmount"></div>
-
+    <div class="tear">
+      <div class="line"></div>
+      <span>पिछला रिकॉर्ड</span>
+      <div class="line"></div>
     </div>
+
+    <div id="historyList"></div>
+
+  </div>
+
+  <div class="footer">Barabanki Police Canteen &nbsp;·&nbsp; Purchase records are updated live</div>
 
 </div>
-
-</div>
-
 
 <script>
 
+/* ==========================================================
+   PASTE YOUR DEPLOYED APPS SCRIPT WEB APP URL BELOW
+   (the /exec URL from your PortalCode.gs project's deployment)
+========================================================== */
 
+var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaadpLm9ZUJu0tawwENromrASsvLZvRvTMZwezof0lpRQw2kQWeiEzbWVo8ytomSU/exec";
 
-function checkPurchase(){
+var pnoInput = document.getElementById('pnoInput');
+var searchBtn = document.getElementById('searchBtn');
 
-    var pno=document.getElementById("pno").value.trim();
+var loadingState = document.getElementById('loadingState');
+var errorState = document.getElementById('errorState');
+var errorText = document.getElementById('errorText');
+var result = document.getElementById('result');
 
-    if(!pno){
+function fmt(n){
+  return Number(n || 0).toLocaleString('en-IN');
+}
 
-        alert("Enter PNO");
+function setBar(el, spent, limit){
+  var pct = limit > 0 ? Math.min(100, Math.round((spent / limit) * 100)) : 0;
+  el.style.width = pct + '%';
 
-        return;
+  if (pct >= 100) {
+    el.style.background = 'var(--red)';
+  } else if (pct >= 80) {
+    el.style.background = 'var(--amber)';
+  } else {
+    el.style.background = 'var(--green)';
+  }
 
-    }
+  return pct;
+}
 
-    var btn=document.getElementById("checkBtn");
+function setRemainingBadge(el, remaining, limit){
+  var pct = limit > 0 ? (remaining / limit) * 100 : 100;
 
-    btn.disabled=true;
+  el.classList.remove('ok','warn','over');
 
-    btn.innerHTML="Loading...";
+  if (remaining <= 0) {
+    el.classList.add('over');
+    el.textContent = 'सीमा समाप्त';
+  } else if (pct <= 20) {
+    el.classList.add('warn');
+    el.textContent = 'शेष ₹' + fmt(remaining);
+  } else {
+    el.classList.add('ok');
+    el.textContent = 'शेष ₹' + fmt(remaining);
+  }
+}
 
-    const API_URL =
-"https://script.google.com/macros/s/AKfycbyiFTirY6b3EulaC4bs3OcOw4PJISAqVkaXuKnoV3XzFDBYlxT0J0JIBJYzwSir0lWgjg/exec";
+function renderHistory(history){
 
-fetch(API_URL +
-      "?action=employee&pno=" +
-      encodeURIComponent(pno))
-.then(response => response.json())
-.then(showResult)
-.catch(function(err){
+  var list = document.getElementById('historyList');
+  list.innerHTML = '';
 
-    alert("No Purchasing");
+  if (!history || history.length === 0) {
+    list.innerHTML = '<div class="empty-history">कोई पिछला रिकॉर्ड नहीं मिला</div>';
+    return;
+  }
 
-    console.log(err);
+  history.forEach(function(m){
 
-    btn.disabled=false;
+    var item = document.createElement('div');
+    item.className = 'history-item';
 
-    btn.innerHTML="🔍 CHECK DETAILS";
+    item.innerHTML =
+      '<div class="top">' +
+        '<div class="month">' + m.monthLabel + '</div>' +
+        '<div class="total figure">₹' + fmt(m.amount) + '</div>' +
+      '</div>' +
+      '<div class="breakdown">' +
+        '<span>🛒 ग्रोसरी <b class="figure">₹' + fmt(m.grocery) + '</b></span>' +
+        '<span>💻 नॉन-ग्रोसरी <b class="figure">₹' + fmt(m.non) + '</b></span>' +
+        '<span>🧾 बिल <b class="figure">' + m.bills + '</b></span>' +
+      '</div>';
 
-});
+    list.appendChild(item);
+
+  });
 
 }
 
-function showResult(emp){
-
-
-//console.log(emp);
-    //alert(JSON.stringify(emp));
-
-
-    var btn = document.getElementById("checkBtn");
-
-    btn.disabled = false;
-    btn.innerHTML = "🔍 CHECK DETAILS";
-
-    if(!emp.found){
-        alert("PNO Not Found");
-        return;
-    }
-
-    document.getElementById("resultArea").style.display="block";
-
-    document.getElementById("empName").innerHTML = emp.name;
-
-    document.getElementById("empPNO").innerHTML =
-        "PNO : " + emp.pno;
-
-    document.getElementById("monthName").innerHTML =
-        emp.month;
-
-    document.getElementById("totalPurchase").innerHTML =
-        "₹" + Number(emp.totalSpent).toLocaleString("en-IN");
-
-    document.getElementById("billCount").innerHTML =
-        emp.totalBills;
-
-    document.getElementById("groceryText").innerHTML =
-        "Spent ₹" +
-        Number(emp.grocerySpent).toLocaleString("en-IN") +
-        "<br>Remaining ₹" +
-        Number(emp.groceryBalance).toLocaleString("en-IN");
-
-    document.getElementById("nonText").innerHTML =
-        "Spent ₹" +
-        Number(emp.nonSpent).toLocaleString("en-IN") +
-        "<br>Remaining ₹" +
-        Number(emp.nonBalance).toLocaleString("en-IN");
-
-    var gp = (emp.grocerySpent / emp.groceryLimit) * 100;
-    if(gp > 100) gp = 100;
-
-    document.getElementById("groceryBar").style.width = gp + "%";
-
-    var np = (emp.nonSpent / emp.nonLimit) * 100;
-    if(np > 100) np = 100;
-
-    document.getElementById("nonBar").style.width = np + "%";
+function showLoading(){
+  loadingState.style.display = 'block';
+  errorState.style.display = 'none';
+  result.style.display = 'none';
 }
 
-document.getElementById("pno")
-.addEventListener("keypress", function(e){
+function showError(message){
+  loadingState.style.display = 'none';
+  errorState.style.display = 'block';
+  result.style.display = 'none';
+  errorText.textContent = message;
+}
 
-    if(e.key === "Enter"){
-        checkPurchase();
-    }
+function showResult(data){
 
+  loadingState.style.display = 'none';
+  errorState.style.display = 'none';
+  result.style.display = 'block';
+
+  document.getElementById('empName').textContent = data.name;
+  document.getElementById('empPno').textContent = data.pno;
+  document.getElementById('empMonth').textContent = data.currentMonthLabel;
+
+  document.getElementById('groSpent').textContent = fmt(data.grocerySpent);
+  document.getElementById('groLimit').textContent = fmt(data.groceryLimit);
+  setBar(document.getElementById('groBar'), data.grocerySpent, data.groceryLimit);
+  setRemainingBadge(document.getElementById('groRemaining'), data.groceryRemaining, data.groceryLimit);
+
+  document.getElementById('nonSpent').textContent = fmt(data.nonSpent);
+  document.getElementById('nonLimit').textContent = fmt(data.nonLimit);
+  setBar(document.getElementById('nonBar'), data.nonSpent, data.nonLimit);
+  setRemainingBadge(document.getElementById('nonRemaining'), data.nonRemaining, data.nonLimit);
+
+  renderHistory(data.history);
+
+}
+
+function search(){
+
+  var pno = pnoInput.value.trim();
+
+  if (!pno) {
+    showError('कृपया PNO दर्ज करें');
+    return;
+  }
+
+  if (APPS_SCRIPT_URL.indexOf('PASTE_YOUR') === 0) {
+    showError('सेटअप अधूरा: APPS_SCRIPT_URL अभी सेट नहीं किया गया');
+    return;
+  }
+
+  showLoading();
+  searchBtn.disabled = true;
+
+  fetch(APPS_SCRIPT_URL + '?pno=' + encodeURIComponent(pno))
+
+    .then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+
+    .then(function(data){
+
+      searchBtn.disabled = false;
+
+      if (!data || !data.found) {
+        showError('❌ PNO "' + pno + '" मौजूद नहीं');
+        return;
+      }
+
+      showResult(data);
+
+    })
+
+    .catch(function(err){
+      searchBtn.disabled = false;
+      showError('सर्वर त्रुटि: ' + err.message);
+    });
+
+}
+
+searchBtn.addEventListener('click', search);
+
+pnoInput.addEventListener('keypress', function(e){
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    search();
+  }
 });
+
+pnoInput.focus();
 
 </script>
 
 </body>
-
 </html>
